@@ -196,6 +196,10 @@ public class Janela extends JFrame {
             });
             if (resultados.hasNext()) {
          
+                if (resultados.size() > 1) {
+                    JOptionPane.showMessageDialog(this, "Há homônimos. Operação cancelada para evitar alterar o registro errado.");
+                    return;
+                }
                 Fun objetoParaAtualizar = resultados.next();
 
                 // Solicite as novas informações
@@ -204,6 +208,11 @@ public class Janela extends JFrame {
                 novoEndereco = JOptionPane.showInputDialog("Digite o novo endereço\n (ou pressione Enter para manter o antigo):");
 
                 // Atualize as informações se o usuário fornecer novos valores
+                if (novoNome == null || novoTelefone == null || novoEndereco == null) return;
+                if (!novoTelefone.isEmpty() && !isNumberic(novoTelefone)) {
+                    JOptionPane.showMessageDialog(this, "Telefone inválido.");
+                    return;
+                }
                 if (novoNome != null && !novoNome.isEmpty()) {
                     objetoParaAtualizar.setNome(novoNome);
                 }
@@ -218,6 +227,7 @@ public class Janela extends JFrame {
                 db.store(objetoParaAtualizar);
                 db.commit();
                 db.close();
+                db = null;
                 JOptionPane.showMessageDialog(null, "Registro atualizado com sucesso", "Aviso", 1);
 
                 atualizarTabela();
@@ -259,6 +269,10 @@ public class Janela extends JFrame {
             });
 
             if (resultados.hasNext()) {
+                if (resultados.size() > 1) {
+                    JOptionPane.showMessageDialog(this, "Há homônimos. Operação cancelada para evitar alterar o registro errado.");
+                    return;
+                }
                 Fun objParaDeletar = resultados.next();
                switch(JOptionPane.showConfirmDialog(null,"Confirme o formulario a ser deletado: \n\n" +
             "Nome:        " + objParaDeletar.getNome() + "\n"+
@@ -271,6 +285,7 @@ public class Janela extends JFrame {
                 db.delete(objParaDeletar);
                 db.commit();
                 db.close();
+                db = null;
                 JOptionPane.showMessageDialog(null, "Registro deletado com sucesso", "Aviso", 1);
                 atualizarTabela();
                 break;
